@@ -72,6 +72,12 @@ def create_tables():
             FOREIGN KEY (signup_id) REFERENCES signups(id)        
         )
     """)
+    conn.execute("""
+        CREATE TABLE IF NOT EXISTS settings (
+            key TEXT PRIMARY KEY,
+            value TEXT NOT NULL
+        )
+    """)
 
     conn.commit()
     conn.close()
@@ -89,6 +95,7 @@ def add_volunteer(v: Volunteer) -> int:
     )
     conn.commit()
     new_id = cursor.lastrowid
+    assert new_id is not None
     conn.close()
     return new_id
 
@@ -151,6 +158,26 @@ def get_volunteer(volunteer_id: int) -> Optional[Volunteer]:
         return _row_to_volunteer(row)
     else:
         return None
+
+
+def get_setting(key: str) -> Optional[str]:
+    """Return the stored value for a settings key, or None if it isn't set."""
+    conn = get_connection()
+    row = conn.execute(
+        "SELECT value FROM settings WHERE key = ?", (key,)
+    ).fetchone()
+    conn.close()
+    return row["value"] if row else None
+
+
+def set_setting(key: str, value: str) -> None:
+    """Insert a settings key, or overwrite it if it already exists (an upsert)."""
+    conn = get_connection()
+    conn.execute(
+        "INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)", (key, value)
+    )
+    conn.commit()
+    conn.close()
     
 
 if __name__ == "__main__":
