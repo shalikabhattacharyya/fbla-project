@@ -1,6 +1,6 @@
 12/30/26
 
-File: ![Sidebar.png](12-30_Siidebar.png)
+File: ![Sidebar.png](12-30_Sidebar.png)
 
 What I did:
     - Made the database schema

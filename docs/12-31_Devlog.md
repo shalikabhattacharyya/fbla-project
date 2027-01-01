@@ -1,6 +1,10 @@
 12/31/26
 
-File: ![Sidebar.png](12-30_Siidebar.png)
+File: ![Role Picker](docs/images/1-1_Dashboard.png)
+
+File: ![Organizer sidebar](docs/images/12-31_Organizer_View.png)
+
+File: ![Volunteer sidebar](docs/images/12-31_Volunteer_View.png)
 
 What I did:
     - Built role picker screen
